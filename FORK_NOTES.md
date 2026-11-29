@@ -350,6 +350,17 @@ and cause.
 
 ## Sync Log
 
+- 2026-11-29 (fourteenth sync, live checkout): local `main` started at `d3c99d19e`, identical to `origin/main`. Merged 12
+  upstream master commits, `4a4b34097` through `77a66bf38`, as `d2a826228` with no conflicts: Seed and OpenRouter nodes
+  moved to Comfy Router, VBAR pins released when a module cast fails part way, MAGI-2 partner nodes, the retired Tripo
+  v2.5 model removed, Pruna P-Video Upscale turbo pricing, partner image results decoded with less memory, EXIF
+  rotation fixes for loaded images (an attempt, its revert and the final fix), workflow templates 0.11.121, and README
+  and recommended-Python updates. All adopted. Upstream touched none of the files carrying uncommitted local edits.
+  `requirements.txt` moved (templates 0.11.121, `av>=17.1.0`); the dry run showed only template packages (the installed
+  `av` already satisfies the new floor) and reinstall ran without `-U`. Gates: `py_compile` on the 16 changed Python
+  files, import of `nodes` and the 11 changed modules, and the GPU gate after the reinstall (both installs OK).
+  Skip-worktree count stayed at 27. The server was running during the merge and the template reinstall and was not
+  restarted.
 - 2026-11-25 (thirteenth sync, live checkout): local `main` started at `f7a40c36c`, identical to `origin/main`. Merged 1
   upstream master commit, `ef507153a` (streaming text previews in the TextGenerateV2 node, new
   `comfy/text_encoders/token_stream.py`), as `11b691ed9` with no conflicts. Adopted. No requirements change. Gates:
