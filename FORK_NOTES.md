@@ -361,6 +361,18 @@ and cause.
   files, import of `nodes` and the 11 changed modules, and the GPU gate after the reinstall (both installs OK).
   Skip-worktree count stayed at 27. The server was running during the merge and the template reinstall and was not
   restarted.
+
+  Custom nodes, `git fetch` + `git merge --ff-only`, each incoming diff reviewed first (no new outbound host outside
+  example-workflow notes, no exec/eval of downloaded content, no credential access; the one binary is an example
+  workflow image; Manager's `pip install --no-deps` call is a refactor of its existing install path): **7
+  fast-forwarded** -- `ComfyUI_VNCCS_Utils` `e4ea9ea..fffc6ed` (2: 0.7.9, 0.7.10), `ComfyUI-AusBoss` `07bb4d7..77a3fe1`
+  (142: up to 2.30.0), `ComfyUI-DaSiWa-Nodes` `3f47d92..43ea8c8` (1: 0.5.64), `ComfyUI-H3-PowerLoraStack`
+  `55da4ee..016b4b3` (2: grouped fc2 LoRAs on W3A8-W6A8 tensors, PDD final-layer fix), `comfyui-manager`
+  `ef84421c..055b9cd9` (28: DB updates), `ComfyUI-SeedVR2_VideoUpscaler` `4490bd1..f736211` (1: docs),
+  `ComfyUI-UtilsCollection` `3c63c4d..3a4e768` (6: 0.28.5, MiniMax H3 reference list inputs). No dependency line changed,
+  so no reinstall; all 121 changed `.py` files compile. **Skipped known:** `ComfyUI-RMBG`, `RES4LYF`,
+  `ComfyUI-H3-Ref2VA-Accelerator`, `comfyui-obvpm`, `one-node-flux-2-klein`, `ComfyUI-HyperFlow-H3`,
+  `ComfyUI-Flux2Klein-Enhancer`.
 - 2026-11-25 (thirteenth sync, live checkout): local `main` started at `f7a40c36c`, identical to `origin/main`. Merged 1
   upstream master commit, `ef507153a` (streaming text previews in the TextGenerateV2 node, new
   `comfy/text_encoders/token_stream.py`), as `11b691ed9` with no conflicts. Adopted. No requirements change. Gates:
