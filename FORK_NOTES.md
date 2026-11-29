@@ -200,6 +200,15 @@ and cause.
 
 ## Sync Log
 
+- 2026-11-29 (laptop `master`): local `master` started at `c726d6aea`, identical to `origin/master`. Merged 12 upstream
+  master commits, `4a4b34097` through `77a66bf38`, as `75f7cfc74` with no conflicts: Seed and OpenRouter nodes moved to
+  Comfy Router, VBAR pins released when a module cast fails part way, MAGI-2 partner nodes, the retired Tripo v2.5 model
+  removed, Pruna pricing, partner image results decoded with less memory, EXIF rotation fixes for loaded images,
+  workflow templates 0.11.121, and README and recommended-Python updates. All adopted. `requirements.txt` moved
+  (templates 0.11.121, `av>=17.1.0`); reinstalled without `-U` after a dry run showed only template packages. Gates:
+  `py_compile` on the 14 changed non-test Python files and import of `nodes` and the changed core and partner modules
+  (all passed); `onnxruntime-gpu` still owns the ONNX binaries. Deletion baseline stayed at 1. The server was not
+  started.
 - 2026-11-25 (laptop `master`, second pass): local `master` started at `7f4dcbb8f`, identical to `origin/master`.
   Merged 1 upstream master commit, `ef507153a` (streaming text previews in the TextGenerateV2 node), as `8e722bbe7` with
   no conflicts. Adopted. No requirements change. Gates: `py_compile` on the 5 changed non-test Python files. Deletion
