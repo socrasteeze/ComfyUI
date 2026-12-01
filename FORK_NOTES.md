@@ -200,6 +200,17 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-01 (laptop `master`): local `master` started at `1a694be4b`, identical to `origin/master`. Merged 15 upstream
+  master commits, `f781e421b` through `2d06125c9` (v0.47.0), as `6165c2230` with no conflicts: Auto sizes for Seedream
+  5.5, 5.0 Pro and 5.0 Flash, Hunyuan3D 3.6 nodes, Seed Audio 1.5 nodes, the retired gpt-image-1.5 model removed, Tripo
+  H3.5 model and upscale plus price badges, Viggle Video Remix nodes, a wavelet method for Transfer Color, background
+  removal matching BiRefNet's training normalization and resolution, Marigold V2 blueprint sampling fixes, workflow
+  templates 0.11.123, embedded docs 0.5.18, and the manager pin moved to 4.5. All adopted. `requirements.txt` moved
+  (templates 0.11.123, embedded docs 0.5.18); reinstalled without `-U` after a dry run showed only template and docs
+  packages. `manager_requirements.txt` moved too; the `comfyui_manager` pip package is not installed here, so nothing
+  was installed for it. Gates: `py_compile` on the 13 changed Python files and import of `nodes` and the 2 changed
+  `comfy_extras` modules (all passed); `onnxruntime-gpu` still owns the ONNX binaries. Deletion baseline stayed at 1.
+  The server was not running and was not started.
 - 2026-11-29 (laptop `master`): local `master` started at `c726d6aea`, identical to `origin/master`. Merged 12 upstream
   master commits, `4a4b34097` through `77a66bf38`, as `75f7cfc74` with no conflicts: Seed and OpenRouter nodes moved to
   Comfy Router, VBAR pins released when a module cast fails part way, MAGI-2 partner nodes, the retired Tripo v2.5 model
