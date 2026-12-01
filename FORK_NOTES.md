@@ -350,6 +350,18 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-01 (fifteenth sync, live checkout): local `main` started at `bd5f9bf8c`, identical to `origin/main`. Merged 15
+  upstream master commits, `f781e421b` through `2d06125c9` (v0.47.0), as `2706e97dd` with no conflicts: Auto sizes for
+  Seedream 5.5, 5.0 Pro and 5.0 Flash, Hunyuan3D 3.6 nodes, Seed Audio 1.5 nodes, the retired gpt-image-1.5 model
+  removed, Tripo H3.5 model and upscale plus price badges, Viggle Video Remix nodes, a wavelet method for Transfer
+  Color, background removal matching BiRefNet's training normalization and resolution, Marigold V2 blueprint sampling
+  fixes, workflow templates 0.11.123, embedded docs 0.5.18, and the manager pin moved to 4.5. All adopted. Upstream
+  touched none of the files carrying uncommitted local edits. `requirements.txt` moved (templates 0.11.123, embedded
+  docs 0.5.18); the dry run showed only template and docs packages and reinstall ran without `-U`.
+  `manager_requirements.txt` moved too; this install does not carry the `comfyui_manager` pip package, so nothing was
+  installed for it. Gates: `py_compile` on the 13 changed Python files, import of `nodes` and the 2 changed
+  `comfy_extras` modules, and the GPU gate after the reinstall (both installs OK). Skip-worktree count stayed at 27.
+  The server was running during the merge and the reinstall and was not restarted.
 - 2026-11-29 (fourteenth sync, live checkout): local `main` started at `d3c99d19e`, identical to `origin/main`. Merged 12
   upstream master commits, `4a4b34097` through `77a66bf38`, as `d2a826228` with no conflicts: Seed and OpenRouter nodes
   moved to Comfy Router, VBAR pins released when a module cast fails part way, MAGI-2 partner nodes, the retired Tripo
