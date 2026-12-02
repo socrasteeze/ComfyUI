@@ -200,6 +200,15 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-02 (laptop `master`): local `master` started at `afaa3edc8`, identical to `origin/master`. Merged 11 upstream
+  master commits, `5ed33eab1` through `82994d9cb`, as `7c75b7829` with no conflicts: Pruna and Runway nodes moved to
+  Comfy Router, Bria Upscale Exact, VEED Fabric H3, ByteDance Talking Avatar (OmniHuman 2.0), HeyGen price badges, Bake
+  Texture From Views output renamed to image, an EXR with no frame skips its upload preview, a warning when the served
+  frontend is too old for the agent panel, a smaller portable build, frontend 1.60.3 and workflow templates 0.11.124.
+  All adopted. `requirements.txt` moved (frontend 1.60.3, templates 0.11.124); reinstalled without `-U` after a dry
+  run showed only frontend and template packages. Gates: `py_compile` on the 21 changed Python files and import of the
+  8 changed app and partner-node modules (all passed); `onnxruntime-gpu` still owns the ONNX binaries. No tests ran.
+  Deletion baseline stayed at 1. A Python process and SwarmUI were running during the reinstall and were not restarted.
 - 2026-12-01 (laptop `master`): local `master` started at `1a694be4b`, identical to `origin/master`. Merged 15 upstream
   master commits, `f781e421b` through `2d06125c9` (v0.47.0), as `6165c2230` with no conflicts: Auto sizes for Seedream
   5.5, 5.0 Pro and 5.0 Flash, Hunyuan3D 3.6 nodes, Seed Audio 1.5 nodes, the retired gpt-image-1.5 model removed, Tripo
