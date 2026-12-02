@@ -350,6 +350,17 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-02 (sixteenth sync, live checkout): local `main` started at `2a8ad418f`, identical to
+  `origin/main`. Merged 11 upstream master commits, `5ed33eab1` through `82994d9cb`, as `eb18e5dda` with no conflicts:
+  Pruna and Runway nodes moved to Comfy Router, Bria Upscale Exact, VEED Fabric H3, ByteDance Talking Avatar
+  (OmniHuman 2.0), HeyGen price badges, Bake Texture From Views output renamed to image, an EXR with no frame skips its
+  upload preview, a warning when the served frontend is too old for the agent panel, a smaller portable build, frontend
+  1.60.3 and workflow templates 0.11.124. All adopted. Upstream touched `server.py`, which carried uncommitted local
+  edits; those five modified files were parked in a named stash for the merge and popped back cleanly.
+  `requirements.txt` moved (frontend 1.60.3, templates 0.11.124); the dry run showed only frontend and template
+  packages and reinstall ran without `-U`. Gates: `py_compile` on the changed Python files, import of the 8 changed
+  app and partner-node modules, and the GPU gate after the reinstall (both installs OK). Skip-worktree count stayed at
+  27. No tests ran. The server was running during the merge and the reinstall and was not restarted.
 - 2026-12-01 (fifteenth sync, live checkout): local `main` started at `bd5f9bf8c`, identical to `origin/main`. Merged 15
   upstream master commits, `f781e421b` through `2d06125c9` (v0.47.0), as `2706e97dd` with no conflicts: Auto sizes for
   Seedream 5.5, 5.0 Pro and 5.0 Flash, Hunyuan3D 3.6 nodes, Seed Audio 1.5 nodes, the retired gpt-image-1.5 model
