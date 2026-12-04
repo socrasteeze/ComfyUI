@@ -200,6 +200,16 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-04 (laptop `master`): local `master` started at `351c8e879`, identical to the fork's `master` (the laptop's
+  `origin/master` ref is stale because pushes go through the bundle relay). Merged 11 upstream master commits,
+  `84cae5763` through `d57b9d0ab`, as `83065cf4d` with no conflicts: Dynamic VRAM KV caches part II (chat with a Qwen LLM)
+  and its regression fix, active dynamic models preserved during nested loads, lazy nodes no longer reported as
+  running while they wait, ImageBlur working with masks, FLUX 3.1 Image, LTX Video Compositing and FishAudio S3 Pro /
+  Transcribe 2 Pro partner nodes, a rate-limit message after 429s, frontend 1.61.13 and workflow templates 0.11.125.
+  All adopted. `requirements.txt` moved (frontend 1.61.13, templates 0.11.125); reinstalled without `-U`. Gates:
+  `py_compile` on the 39 changed Python files and import of `nodes`, `execution`, `comfy.model_management` and the
+  6 changed partner and extras node modules (all passed); `onnxruntime-gpu` still owns the ONNX binaries. No tests ran.
+  Deletion baseline stayed at 1.
 - 2026-12-02 (laptop `master`): local `master` started at `afaa3edc8`, identical to `origin/master`. Merged 11 upstream
   master commits, `5ed33eab1` through `82994d9cb`, as `7c75b7829` with no conflicts: Pruna and Runway nodes moved to
   Comfy Router, Bria Upscale Exact, VEED Fabric H3, ByteDance Talking Avatar (OmniHuman 2.0), HeyGen price badges, Bake
