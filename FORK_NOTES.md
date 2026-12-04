@@ -350,6 +350,17 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-04 (seventeenth sync, live checkout): local `main` started at `1f00d0703`, identical to `origin/main`.
+  Merged 11 upstream master commits, `84cae5763` through `d57b9d0ab`, as `2fdc0ca79` with no conflicts: Dynamic VRAM KV
+  caches part II (chat with a Qwen LLM) and its regression fix, active dynamic models preserved during nested loads,
+  lazy nodes no longer reported as running while they wait for inputs, ImageBlur working with masks, FLUX 3.1 Image,
+  LTX Video Compositing and FishAudio S3 Pro / Transcribe 2 Pro partner nodes, a rate-limit message instead of an
+  outage message after 429s, frontend 1.61.13 and workflow templates 0.11.125. All adopted. Upstream touched none of
+  the files carrying uncommitted local edits, so nothing was parked. `requirements.txt` moved (frontend 1.61.13,
+  templates 0.11.125); the dry run showed only frontend and template packages and reinstall ran without `-U`. Gates:
+  `py_compile` on the 39 changed Python files, import of `nodes` and the 27 changed non-test modules, and the GPU gate
+  after the reinstall. Skip-worktree count stayed at 27. No tests ran. The server was running during the merge and
+  the reinstall and was not restarted.
 - 2026-12-02 (sixteenth sync, live checkout): local `main` started at `2a8ad418f`, identical to
   `origin/main`. Merged 11 upstream master commits, `5ed33eab1` through `82994d9cb`, as `eb18e5dda` with no conflicts:
   Pruna and Runway nodes moved to Comfy Router, Bria Upscale Exact, VEED Fabric H3, ByteDance Talking Avatar
