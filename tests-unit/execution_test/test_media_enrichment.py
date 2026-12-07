@@ -1,4 +1,5 @@
 """Tests for enrich_output_with_media_metadata in comfy_execution/media_enrichment.py."""
+import ntpath
 import os
 import shutil
 import tempfile
@@ -112,6 +113,22 @@ class TestEnrichOutputWithMediaMetadata(unittest.TestCase):
         result, extract_mock = _call(output)
         self.assertNotIn("metadata", result["images"][0])
         extract_mock.assert_not_called()
+
+    def test_cross_drive_subfolder_skipped(self):
+        # ntpath so a different drive raises commonpath ValueError on every OS.
+        # The entry is outside the output root and must be skipped, not raised.
+        entry = {"filename": "sample.png", "subfolder": r"X:\synthetic\outside", "type": "output"}
+        isfile = MagicMock(return_value=True)
+        with patch.object(media_enrichment, "folder_paths", _folder_paths_mock(r"E:\synthetic\output")), \
+             patch("os.path.join", ntpath.join), \
+             patch("os.path.realpath", ntpath.realpath), \
+             patch("os.path.commonpath", ntpath.commonpath), \
+             patch("os.path.isfile", isfile), \
+             self.assertLogs(level="WARNING") as logged:
+            resolved = media_enrichment.resolve_output_entry_path(entry)
+        self.assertIsNone(resolved)
+        isfile.assert_not_called()
+        self.assertTrue(any("escapes base directory" in message for message in logged.output))
 
     def test_absolute_filename_skipped(self):
         absolute_filename = os.path.abspath(os.sep + "etc" + os.sep + "passwd")

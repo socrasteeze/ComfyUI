@@ -94,6 +94,22 @@ def get_log_level(level):
     return comfy.internal_logging.DETAIL if level == "DETAIL" else logging.getLevelName(level)
 
 
+def handle_windows_asyncio_exception(loop, context):
+    error = context.get("exception")
+    # Windows can report a peer reset during Proactor socket teardown.
+    if (
+        isinstance(error, ConnectionResetError)
+        and getattr(error, "winerror", None) == 10054
+        and context.get("message", "").startswith(
+            "Exception in callback _ProactorBasePipeTransport._call_connection_lost("
+        )
+    ):
+        logging.getLogger("asyncio").debug("Peer reset a closing connection: %s", error)
+        return
+
+    loop.default_exception_handler(context)
+
+
 def setup_logger(log_level: str = 'INFO', file_outputs=None, capacity: int = 300, use_stdout: bool = False):
     global logs
     if logs:

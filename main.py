@@ -605,6 +605,8 @@ def start_comfyui(asyncio_loop=None):
     if not asyncio_loop:
         asyncio_loop = asyncio.new_event_loop()
         asyncio.set_event_loop(asyncio_loop)
+        if sys.platform == "win32":
+            asyncio_loop.set_exception_handler(app.logger.handle_windows_asyncio_exception)
     prompt_server = server.PromptServer(asyncio_loop, asset_manager)
 
     if args.enable_manager and not args.disable_manager_ui:
