@@ -350,6 +350,19 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-07 (eighteenth sync, live checkout): local `main` started at `47983306e`, identical to `origin/main`.
+  Committed the uncommitted local edits first as `46aeca2b5` (Adam approved): `server.py` containment checks via
+  `folder_paths.is_within_directory`, the Windows 10054 Proactor socket-teardown handler in `app/logger.py` and
+  `main.py`, a cross-drive media enrichment test, and the ghost policy block in `AGENTS.md`. Merged 21 upstream master
+  commits through `43fe2cb06` as `4abee3a74` with no conflicts: Seedream 5.5 4K sizes, LTX Video Shot Edit, Gemini 3.8
+  TTS, Bria on Comfy Router, BiRefNet-v2, YuE2 layer count from the checkpoint, MiniMax-H3 context window slicing and
+  sequential window sampling, ImageSharpen with masks, Viggle, Meshy 7.5 and HappyWan partner nodes, workflow
+  templates 0.11.127 and comfy-aimdo 0.6.2. Upstream's `server.py` change (`INPUT_TYPES()` re-evaluated for
+  `input_order`) sat away from the local containment checks, so both survived; the local fork changes in that file
+  still apply on top. `requirements.txt` moved (templates 0.11.127, comfy-aimdo 0.6.2); the dry run showed only those
+  packages and their template sub-packages, and the reinstall ran without `-U`. Gates: `py_compile` on the changed
+  Python files and the GPU gate after the reinstall (both installs OK). Skip-worktree count stayed at 27. No tests ran.
+  The server was running during the merge and the reinstall and was not restarted.
 - 2026-12-04 (seventeenth sync, live checkout): local `main` started at `1f00d0703`, identical to `origin/main`.
   Merged 11 upstream master commits, `84cae5763` through `d57b9d0ab`, as `2fdc0ca79` with no conflicts: Dynamic VRAM KV
   caches part II (chat with a Qwen LLM) and its regression fix, active dynamic models preserved during nested loads,
