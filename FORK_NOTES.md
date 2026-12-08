@@ -357,7 +357,10 @@ and cause.
   checks) and `main.py` (Windows socket-teardown handler) differ from upstream by the same lines before and after the
   merge. `requirements.txt` did not move, so nothing was installed. Gates: `py_compile` on the 22 changed Python files
   and import of `nodes`, `execution`, `server` and the 11 changed non-test modules. Skip-worktree count stayed at 27.
-  No tests ran. The server was running during the merge and was not restarted.
+  No tests ran. The server was running during the merge and was not restarted. Two more upstream commits landed
+  during the sync and were merged on top with no conflicts: Gemini Nano Banana 3 partner nodes (`401c62fde`) and
+  workflow templates 0.11.128 (`2a69947c1`); the templates pin was reinstalled without `-U` in every install, and
+  the two changed node modules compiled and imported.
 - 2026-12-07 (eighteenth sync, live checkout): local `main` started at `47983306e`, identical to `origin/main`.
   Committed the uncommitted local edits first as `46aeca2b5` (Adam approved): `server.py` containment checks via
   `folder_paths.is_within_directory`, the Windows 10054 Proactor socket-teardown handler in `app/logger.py` and
