@@ -350,6 +350,14 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-08 (nineteenth sync, live checkout): local `main` started at `c98c26e92`, identical to `origin/main`. Merged
+  2 upstream master commits, `17fc6fe5e` and `5732bd4cd`, with no conflicts: Multiple Concurrent Workflows part 1
+  (prompt references for model state, execution, caching, progress and server protocol changes, touching `main.py` and
+  `server.py`) and the BFL nodes moved to Comfy Router. All adopted. The fork's own lines in `server.py` (containment
+  checks) and `main.py` (Windows socket-teardown handler) differ from upstream by the same lines before and after the
+  merge. `requirements.txt` did not move, so nothing was installed. Gates: `py_compile` on the 22 changed Python files
+  and import of `nodes`, `execution`, `server` and the 11 changed non-test modules. Skip-worktree count stayed at 27.
+  No tests ran. The server was running during the merge and was not restarted.
 - 2026-12-07 (eighteenth sync, live checkout): local `main` started at `47983306e`, identical to `origin/main`.
   Committed the uncommitted local edits first as `46aeca2b5` (Adam approved): `server.py` containment checks via
   `folder_paths.is_within_directory`, the Windows 10054 Proactor socket-teardown handler in `app/logger.py` and
