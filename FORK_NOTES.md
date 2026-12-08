@@ -210,7 +210,9 @@ and cause.
   SwarmUI backend. Gates: `py_compile` on the 56 changed Python files that still exist and import of `nodes`,
   `execution`, `server`, `comfy.model_management`, `comfy.model_state`, the changed `comfy_execution` modules and the
   BFL and Bria nodes (all passed); `onnxruntime-gpu` still owns the ONNX binaries. No tests ran. Deletion baseline
-  stayed at 1.
+  stayed at 1. Two more upstream commits landed during the sync and were merged on top with no conflicts: Gemini
+  Nano Banana 3 partner nodes (`401c62fde`) and workflow templates 0.11.128 (`2a69947c1`), reinstalled without `-U` in
+  both laptop installs; the changed node modules imported.
 - 2026-12-04 (laptop `master`): local `master` started at `351c8e879`, identical to the fork's `master` (the laptop's
   `origin/master` ref is stale because pushes go through the bundle relay). Merged 11 upstream master commits,
   `84cae5763` through `d57b9d0ab`, as `83065cf4d` with no conflicts: Dynamic VRAM KV caches part II (chat with a Qwen LLM)
