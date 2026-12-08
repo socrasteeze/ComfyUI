@@ -200,6 +200,17 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-08 (laptop `master`): local `master` started at `05ae64c67`, identical to the fork's `master` (the laptop missed
+  the 2026-12-07 desktop sync). Merged 23 upstream master commits through `5732bd4cd` as `b957e16b4` with no conflicts:
+  the 2026-12-07 window (Seedream 5.5 4K sizes, LTX Video Shot Edit, Gemini 3.8 TTS, Bria on Comfy Router, BiRefNet-v2,
+  YuE2 layer count from the checkpoint, MiniMax-H3 context window slicing and sequential window sampling, ImageSharpen
+  with masks, Viggle, Meshy 7.5 and HappyWan partner nodes) plus Multiple Concurrent Workflows part 1 and the BFL nodes
+  moved to Comfy Router. All adopted. `requirements.txt` moved (templates 0.11.127, comfy-aimdo 0.6.2); reinstalled
+  without `-U` after a dry run showed only those packages and their template sub-packages, here and in the laptop
+  SwarmUI backend. Gates: `py_compile` on the 56 changed Python files that still exist and import of `nodes`,
+  `execution`, `server`, `comfy.model_management`, `comfy.model_state`, the changed `comfy_execution` modules and the
+  BFL and Bria nodes (all passed); `onnxruntime-gpu` still owns the ONNX binaries. No tests ran. Deletion baseline
+  stayed at 1.
 - 2026-12-04 (laptop `master`): local `master` started at `351c8e879`, identical to the fork's `master` (the laptop's
   `origin/master` ref is stale because pushes go through the bundle relay). Merged 11 upstream master commits,
   `84cae5763` through `d57b9d0ab`, as `83065cf4d` with no conflicts: Dynamic VRAM KV caches part II (chat with a Qwen LLM)
