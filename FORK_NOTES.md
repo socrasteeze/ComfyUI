@@ -361,6 +361,9 @@ and cause.
   during the sync and were merged on top with no conflicts: Gemini Nano Banana 3 partner nodes (`401c62fde`) and
   workflow templates 0.11.128 (`2a69947c1`); the templates pin was reinstalled without `-U` in every install, and
   the two changed node modules compiled and imported.
+  A fifth upstream commit, `58273d243` (workflow_id on the end status: the task_done block in `prompt_worker_loop`
+  moved inside the `try`), merged later the same day with no conflicts; the fork's socket-teardown lines in `main.py`
+  were untouched. Gate: `py_compile main.py`. No tests ran.
 - 2026-12-07 (eighteenth sync, live checkout): local `main` started at `47983306e`, identical to `origin/main`.
   Committed the uncommitted local edits first as `46aeca2b5` (Adam approved): `server.py` containment checks via
   `folder_paths.is_within_directory`, the Windows 10054 Proactor socket-teardown handler in `app/logger.py` and
