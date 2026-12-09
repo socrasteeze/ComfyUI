@@ -350,6 +350,21 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-09 (twentieth sync, live checkout): local `main` started at `f97937fb0`, identical to `origin/main`. Merged
+  19 upstream master commits, `cd68b4ffd` through `96489a738` (ComfyUI v0.48.0), as `c77e21de7` with no conflicts:
+  Ideogram 4.6, Direct3D-V3, vsa2, Sparse Attention's spark-attn method (with AMD support and a `comfy_attention`
+  config entry, and sparsifying references only for MiniMax-H3), MiniMax-H3 MLP chunking for lower peak VRAM, the
+  SeedVR2 VAE encode fix on CPU and MPS, `image_alpha_fix` for grayscale sources, images in saved Qwen conversations,
+  optional Math Expression inputs, the ByteDance Seed TTS 3.0 partner node, shared JSON decoding for
+  JsonExtractString and the Ideogram node, embedded docs 0.5.19, workflow templates 0.11.130, comfy-kitchen 0.2.43
+  and Manager 4.6. All adopted. The MiniMax-H3 changes add lines inside `DiTBlock` without changing a block call
+  signature. `pyproject.toml` merged cleanly beside the fork's ruff per-file ignores. `requirements.txt` and
+  `manager_requirements.txt` moved; the dry run showed only those pins and their template sub-packages, and the
+  reinstall ran without `-U`. Pip left a `~-mfy_kitchen` temp folder in site-packages because the running server
+  holds the old comfy-kitchen files; remove it after the next restart. Gates: `py_compile` on the 34 changed Python
+  files, import of `nodes` and 18 changed modules, and the GPU gate before and after the reinstall (all installs OK).
+  Skip-worktree count stayed at 27. No tests ran. The server was running during the merge and the reinstall and was
+  not restarted.
 - 2026-12-08 (nineteenth sync, live checkout): local `main` started at `c98c26e92`, identical to `origin/main`. Merged
   2 upstream master commits, `17fc6fe5e` and `5732bd4cd`, with no conflicts: Multiple Concurrent Workflows part 1
   (prompt references for model state, execution, caching, progress and server protocol changes, touching `main.py` and
