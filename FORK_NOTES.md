@@ -364,7 +364,9 @@ and cause.
   holds the old comfy-kitchen files; remove it after the next restart. Gates: `py_compile` on the 34 changed Python
   files, import of `nodes` and 18 changed modules, and the GPU gate before and after the reinstall (all installs OK).
   Skip-worktree count stayed at 27. No tests ran. The server was running during the merge and the reinstall and was
-  not restarted.
+  not restarted. One more upstream commit, workflow templates 0.11.131 (`9d1abc0ac`), landed during the sync and was
+  merged on top with no conflicts as `737f3fa8d`; the templates pin was reinstalled without `-U` in every install,
+  and the GPU gate stayed OK.
 - 2026-12-08 (nineteenth sync, live checkout): local `main` started at `c98c26e92`, identical to `origin/main`. Merged
   2 upstream master commits, `17fc6fe5e` and `5732bd4cd`, with no conflicts: Multiple Concurrent Workflows part 1
   (prompt references for model state, execution, caching, progress and server protocol changes, touching `main.py` and
