@@ -200,6 +200,17 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-09 (laptop `master`): local `master` started at `6007d0ee0`, identical to the fork's `master`. Merged 20
+  upstream master commits, `cd68b4ffd` through `9d1abc0ac` (ComfyUI v0.48.0 plus workflow templates 0.11.131), as
+  `f6c2a05ae` with no conflicts: Ideogram 4.6, Direct3D-V3, vsa2, Sparse Attention's spark-attn method (with AMD
+  support and sparsifying references only for MiniMax-H3), MiniMax-H3 MLP chunking, the SeedVR2 VAE encode fix on CPU
+  and MPS, `image_alpha_fix` for grayscale sources, images in saved Qwen conversations, optional Math Expression
+  inputs, the ByteDance Seed TTS 3.0 partner node, embedded docs 0.5.19, comfy-kitchen 0.2.43 and Manager 4.6. All
+  adopted. `requirements.txt` moved; reinstalled without `-U` after a dry run showed only comfy-kitchen, embedded docs
+  and the template packages, here and in the laptop SwarmUI backend. Gates: `py_compile` on the 34 changed Python
+  files and import of `nodes` and 17 changed modules (all passed); real Conv inference ran on
+  `CUDAExecutionProvider` in both laptop installs, and `onnxruntime-gpu` still owns the ONNX binaries. No tests ran.
+  Deletion baseline stayed at 1.
 - 2026-12-08 (laptop `master`): local `master` started at `05ae64c67`, identical to the fork's `master` (the laptop missed
   the 2026-12-07 desktop sync). Merged 23 upstream master commits through `5732bd4cd` as `b957e16b4` with no conflicts:
   the 2026-12-07 window (Seedream 5.5 4K sizes, LTX Video Shot Edit, Gemini 3.8 TTS, Bria on Comfy Router, BiRefNet-v2,
