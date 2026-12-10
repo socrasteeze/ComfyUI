@@ -374,7 +374,8 @@ and cause.
   package, and it was reinstalled without `-U` here, in OpenJutsu and in Studio Flow. The two SwarmUI backends keep
   SwarmUI's validated frontend and were not touched. Gates: `py_compile` on the 6 changed Python files, import of the
   4 changed modules, and the GPU gate (all installs OK). Skip-worktree count stayed at 27. No tests ran. The server
-  was not restarted.
+  was not restarted. A sixth commit landed during the sync and was merged on top with no conflicts: Meshy Edit Model
+  and Rigging Check partner nodes (`9088485f9`); the two changed node modules compiled and imported.
 - 2026-12-08 (nineteenth sync, live checkout): local `main` started at `c98c26e92`, identical to `origin/main`. Merged
   2 upstream master commits, `17fc6fe5e` and `5732bd4cd`, with no conflicts: Multiple Concurrent Workflows part 1
   (prompt references for model state, execution, caching, progress and server protocol changes, touching `main.py` and
