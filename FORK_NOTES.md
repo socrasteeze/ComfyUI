@@ -367,6 +367,14 @@ and cause.
   not restarted. One more upstream commit, workflow templates 0.11.131 (`9d1abc0ac`), landed during the sync and was
   merged on top with no conflicts as `737f3fa8d`; the templates pin was reinstalled without `-U` in every install,
   and the GPU gate stayed OK.
+- 2026-12-10 (twentieth sync, live checkout): local `main` started at `f97937fb0`, identical to `origin/main`. Merged
+  5 upstream master commits through `459abce5d` as `5568e5ca9` with no conflicts: SaveLoRA reports its saved file and fixes its
+  file numbering, a Turing GPU workaround in Ideogram, a lint fix, FLUX 3.1 Video partner nodes (BFL) and frontend
+  1.61.17. All adopted. `requirements.txt` moved (frontend 1.61.13 to 1.61.17 only); the dry run showed only that
+  package, and it was reinstalled without `-U` here, in OpenJutsu and in Studio Flow. The two SwarmUI backends keep
+  SwarmUI's validated frontend and were not touched. Gates: `py_compile` on the 6 changed Python files, import of the
+  4 changed modules, and the GPU gate (all installs OK). Skip-worktree count stayed at 27. No tests ran. The server
+  was not restarted.
 - 2026-12-08 (nineteenth sync, live checkout): local `main` started at `c98c26e92`, identical to `origin/main`. Merged
   2 upstream master commits, `17fc6fe5e` and `5732bd4cd`, with no conflicts: Multiple Concurrent Workflows part 1
   (prompt references for model state, execution, caching, progress and server protocol changes, touching `main.py` and
