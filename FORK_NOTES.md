@@ -216,7 +216,8 @@ and cause.
   workaround in Ideogram, a lint fix, FLUX 3.1 Video partner nodes and frontend 1.61.17. All adopted. `requirements.txt`
   moved (frontend only); reinstalled without `-U` after a dry run here. The laptop SwarmUI backend keeps SwarmUI's
   validated frontend and only pulled. Gates: `py_compile` on the 6 changed Python files and import of the 4 changed
-  modules. No tests ran.
+  modules. No tests ran. A sixth commit, Meshy Edit Model and Rigging Check partner nodes (`9088485f9`), was merged
+  on top with no conflicts; the two changed node modules compiled.
 - 2026-12-08 (laptop `master`): local `master` started at `05ae64c67`, identical to the fork's `master` (the laptop missed
   the 2026-12-07 desktop sync). Merged 23 upstream master commits through `5732bd4cd` as `b957e16b4` with no conflicts:
   the 2026-12-07 window (Seedream 5.5 4K sizes, LTX Video Shot Edit, Gemini 3.8 TTS, Bria on Comfy Router, BiRefNet-v2,
