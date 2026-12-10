@@ -211,6 +211,12 @@ and cause.
   files and import of `nodes` and 17 changed modules (all passed); real Conv inference ran on
   `CUDAExecutionProvider` in both laptop installs, and `onnxruntime-gpu` still owns the ONNX binaries. No tests ran.
   Deletion baseline stayed at 1.
+- 2026-12-10 (laptop `master`): local `master` started at `6007d0ee0`, identical to the fork's `master`. Merged 5
+  upstream master commits through `459abce5d` with no conflicts: SaveLoRA saved-file report and numbering fix, Turing
+  workaround in Ideogram, a lint fix, FLUX 3.1 Video partner nodes and frontend 1.61.17. All adopted. `requirements.txt`
+  moved (frontend only); reinstalled without `-U` after a dry run here. The laptop SwarmUI backend keeps SwarmUI's
+  validated frontend and only pulled. Gates: `py_compile` on the 6 changed Python files and import of the 4 changed
+  modules. No tests ran.
 - 2026-12-08 (laptop `master`): local `master` started at `05ae64c67`, identical to the fork's `master` (the laptop missed
   the 2026-12-07 desktop sync). Merged 23 upstream master commits through `5732bd4cd` as `b957e16b4` with no conflicts:
   the 2026-12-07 window (Seedream 5.5 4K sizes, LTX Video Shot Edit, Gemini 3.8 TTS, Bria on Comfy Router, BiRefNet-v2,
