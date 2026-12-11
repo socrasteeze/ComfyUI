@@ -350,6 +350,14 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-11 (live checkout): local `main` started at `2b69b3821`, identical to `origin/main`. Merged 5 upstream
+  master commits through `c21722a1c` as `9f7132ad5` with no conflicts: workflow templates 0.11.132, removal of two
+  accidentally included Ideogram conversion tools, sampler step tensors freed earlier, a PH3 image regression fix, and
+  CUDA graphs for LTXAV, Qwen Image 2.1 and Krea2. All adopted. `requirements.txt` moved (templates only); the dry run
+  showed only the templates package and its sub-packages, and it was reinstalled without `-U` here, in OpenJutsu and in
+  Studio Flow. The desktop SwarmUI backend already had 0.11.132. Gates: `py_compile` on the 12 changed Python files,
+  import of `nodes` and the 7 changed core modules, and the GPU gate (OK). Skip-worktree count stayed at 27. No tests
+  ran. The server was not restarted.
 - 2026-12-09 (twentieth sync, live checkout): local `main` started at `f97937fb0`, identical to `origin/main`. Merged
   19 upstream master commits, `cd68b4ffd` through `96489a738` (ComfyUI v0.48.0), as `c77e21de7` with no conflicts:
   Ideogram 4.6, Direct3D-V3, vsa2, Sparse Attention's spark-attn method (with AMD support and a `comfy_attention`
