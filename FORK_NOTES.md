@@ -350,6 +350,13 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-13 (live checkout): local `main` started at `883a54611`, identical to `origin/main`. Merged 12 upstream
+  master commits through `6fe8a3463` as `7ba721a00` with no conflicts: ACE Music V1 Flash with its low-VRAM crash fix and
+  `loop_depth` up to 20, Direct3D-V3-1.1, a SAM3 Detect face fix, tags in SaveLoRA output, fewer weight dequantizations,
+  Meshy partner nodes moved to API v2 and the Router, workflow templates 0.11.134, and Seed3D 3.0 nodes added and
+  reverted. All adopted. `requirements.txt` moved (templates only); reinstalled without `-U` after a dry run in every
+  desktop backend that lacked it. Gates: `py_compile` on the 22 changed Python files, import of `nodes` and the 15
+  changed modules, and the GPU gate. Skip-worktree count stayed at 27. No tests ran. The server was not restarted.
 - 2026-12-11 (live checkout): local `main` started at `2b69b3821`, identical to `origin/main`. Merged 5 upstream
   master commits through `c21722a1c` as `9f7132ad5` with no conflicts: workflow templates 0.11.132, removal of two
   accidentally included Ideogram conversion tools, sampler step tensors freed earlier, a PH3 image regression fix, and
