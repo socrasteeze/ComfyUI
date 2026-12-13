@@ -211,6 +211,12 @@ and cause.
   files and import of `nodes` and 17 changed modules (all passed); real Conv inference ran on
   `CUDAExecutionProvider` in both laptop installs, and `onnxruntime-gpu` still owns the ONNX binaries. No tests ran.
   Deletion baseline stayed at 1.
+- 2026-12-13 (laptop `master`): local `master` started at `87d2d1dba`, identical to the fork's `master`. Merged 12
+  upstream master commits through `6fe8a3463` as `5c05960ba` with no conflicts: ACE Music V1 Flash, Direct3D-V3-1.1, a
+  SAM3 Detect face fix, SaveLoRA output tags, fewer weight dequantizations, Meshy partner nodes on API v2 and workflow
+  templates 0.11.134. All adopted. `requirements.txt` moved (templates only); reinstalled without `-U` after a dry run
+  here and in the laptop SwarmUI backend, whose validated frontend was not touched. Gates: `compileall` on `comfy`,
+  `comfy_extras` and `comfy_api_nodes`. No tests ran. Deletion baseline stayed at 1.
 - 2026-12-11 (laptop `master`): local `master` started at `4d1522bf2`, identical to the fork's `master`. Merged 5
   upstream master commits through `c21722a1c` as `6db3f4df1` with no conflicts: workflow templates 0.11.132, removal of
   two accidentally included Ideogram conversion tools, sampler step tensors freed earlier, a PH3 image regression fix,
