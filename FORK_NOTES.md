@@ -200,6 +200,14 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-14 (laptop `master`): local `master` started at `05cea7eb6`, identical to the fork's `master`. Merged 7
+  upstream master commits through `e397b0e0d` as `2381d4ba2` with no conflicts: an ACE Music crash fix with
+  comfy-kitchen attention, `cudaMallocAsync` required for diffusion graphs, PyTorch attention by default on AMD
+  gfx1102, the Ideogram Turing workaround reverted, T3 Preview in the Meshy Smart Topology nodes, comfy-kitchen 0.2.44
+  and embedded docs 0.5.20. All adopted. `requirements.txt` moved (those two pins only); reinstalled without `-U` after
+  a dry run here and in the laptop SwarmUI backend, whose validated frontend was not touched. Gates: `py_compile` on
+  the 10 changed non-test Python files; real Conv inference ran on `CUDAExecutionProvider` in both laptop installs. No
+  tests ran. Deletion baseline stayed at 1.
 - 2026-12-09 (laptop `master`): local `master` started at `6007d0ee0`, identical to the fork's `master`. Merged 20
   upstream master commits, `cd68b4ffd` through `9d1abc0ac` (ComfyUI v0.48.0 plus workflow templates 0.11.131), as
   `f6c2a05ae` with no conflicts: Ideogram 4.6, Direct3D-V3, vsa2, Sparse Attention's spark-attn method (with AMD
