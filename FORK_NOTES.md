@@ -200,6 +200,16 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-14 (second sync, laptop `master`): local `master` started at `b8e4a1e96`, identical to the fork's `master`.
+  Merged 7 upstream master commits through `6ad065424` as `89c0ae66b` with no conflicts: an OpenAI GPT-6.3 partner node model,
+  Seamless Tiling nodes (hooks in the attention wrapper, the VAE and seven model families, inactive unless the node is
+  used), core Chat and Chat Input nodes with `/chat/*` server routes, Create Camera Orbit taking a mesh and tilted
+  poles, top and bottom views in Direct3D-V3 Conditioning, SAM3 input range and position fixes, and frontend 1.61.20.
+  All adopted. `MiniMaxH3Model._run_blocks` keeps its signature, but a custom node that carries its own copy of it
+  ignores Seamless Tiling. `requirements.txt` moved (frontend only); reinstalled without `-U` after a dry run here.
+  The laptop SwarmUI backend keeps its validated frontend. Gates: `py_compile` on the changed Python files, import of
+  `nodes` and 14 changed modules, and real Conv inference on `CUDAExecutionProvider` in both laptop installs. No tests
+  ran. Deletion baseline stayed at 1.
 - 2026-12-14 (laptop `master`): local `master` started at `05cea7eb6`, identical to the fork's `master`. Merged 7
   upstream master commits through `e397b0e0d` as `2381d4ba2` with no conflicts: an ACE Music crash fix with
   comfy-kitchen attention, `cudaMallocAsync` required for diffusion graphs, PyTorch attention by default on AMD
