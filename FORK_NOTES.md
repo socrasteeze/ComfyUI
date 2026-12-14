@@ -202,7 +202,7 @@ and cause.
 
 - 2026-12-14 (second sync, laptop `master`): local `master` started at `b8e4a1e96`, identical to the fork's `master`.
   Merged 7 upstream master commits through `6ad065424` as `89c0ae66b` with no conflicts: an OpenAI GPT-6.3 partner node model,
-  Seamless Tiling nodes (hooks in the attention wrapper, the VAE and seven model families, inactive unless the node is
+  Seamless Tiling nodes (hooks in the attention wrapper, the VAE and nine model files, inactive unless the node is
   used), core Chat and Chat Input nodes with `/chat/*` server routes, Create Camera Orbit taking a mesh and tilted
   poles, top and bottom views in Direct3D-V3 Conditioning, SAM3 input range and position fixes, and frontend 1.61.20.
   All adopted. `MiniMaxH3Model._run_blocks` keeps its signature, but a custom node that carries its own copy of it
