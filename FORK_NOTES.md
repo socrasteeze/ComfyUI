@@ -350,6 +350,16 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-14 (live checkout): local `main` started at `a3a7a6b8f`, identical to `origin/main`. Merged 7 upstream
+  master commits through `e397b0e0d` as `4d4f06044` with no conflicts: an ACE Music crash fix with comfy-kitchen
+  attention, `cudaMallocAsync` required for diffusion graphs (Krea2, LTXAV, Qwen Image 2.1), PyTorch attention by
+  default on AMD gfx1102, the Ideogram Turing workaround reverted, T3 Preview in the Meshy Smart Topology nodes,
+  comfy-kitchen 0.2.44 and embedded docs 0.5.20. All adopted. `requirements.txt` moved (those two pins only); the dry
+  run showed only them, and they were reinstalled without `-U` here, in OpenJutsu and in Studio Flow. The desktop
+  SwarmUI backend already had both. Pip left a `~omfy_kitchen` temp folder in site-packages because the running server
+  holds the old files; remove it after the next restart. Gates: `py_compile` on the 12 changed Python files, import of
+  `nodes` and the 10 changed non-test modules, and the GPU gate (OK). Skip-worktree count stayed at 27. No tests ran.
+  The server was not restarted.
 - 2026-12-13 (live checkout): local `main` started at `883a54611`, identical to `origin/main`. Merged 12 upstream
   master commits through `6fe8a3463` as `7ba721a00` with no conflicts: ACE Music V1 Flash with its low-VRAM crash fix and
   `loop_depth` up to 20, Direct3D-V3-1.1, a SAM3 Detect face fix, tags in SaveLoRA output, fewer weight dequantizations,
