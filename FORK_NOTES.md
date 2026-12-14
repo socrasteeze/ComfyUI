@@ -350,6 +350,17 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-14 (second sync, live checkout): local `main` started at `742b94b27`, identical to `origin/main`. Merged 7
+  upstream master commits through `6ad065424` as `01ab636ca` with no conflicts: an OpenAI GPT-6.3 partner node model,
+  Seamless Tiling nodes (hooks in the attention wrapper, the VAE and seven model families, inactive unless the node is
+  used), core Chat and Chat Input nodes with `/chat/*` server routes, Create Camera Orbit taking a mesh and tilted
+  poles, top and bottom views in Direct3D-V3 Conditioning, SAM3 input range and position fixes, and frontend 1.61.20.
+  All adopted. `MiniMaxH3Model._run_blocks` keeps its signature, but a custom node that carries its own copy of it
+  ignores Seamless Tiling. `requirements.txt` moved (frontend only); after a dry run it was reinstalled without
+  `-U` here, in OpenJutsu and in Studio Flow. Studio Flow's `constraints.txt` still pins torch 2.14.0 while its venv
+  runs 2.14.1, so only the frontend pin was installed there. The SwarmUI backends keep SwarmUI's validated frontend.
+  Gates: `py_compile` on the changed Python files, import of `nodes` and the 24 changed core modules, and the GPU gate
+  (OK). Skip-worktree count stayed at 27. No tests ran. The server was running and was not restarted.
 - 2026-12-14 (live checkout): local `main` started at `a3a7a6b8f`, identical to `origin/main`. Merged 7 upstream
   master commits through `e397b0e0d` as `4d4f06044` with no conflicts: an ACE Music crash fix with comfy-kitchen
   attention, `cudaMallocAsync` required for diffusion graphs (Krea2, LTXAV, Qwen Image 2.1), PyTorch attention by
