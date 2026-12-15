@@ -352,7 +352,7 @@ and cause.
 
 - 2026-12-14 (third sync, live checkout): local `main` started at `471e51b87`, identical to `origin/main`. Merged 11
   upstream master commits through `d165b10a4` (v0.49.0) as `cd97b60c4` with no conflicts: Krea 2 fixes
-  for KV-cache attention patches and training, resident quantized weights laid out for GEMM (`optimize_for_gemm`, already
+  for KV-cache attention patches and training, resident quantized weights laid out for GEMM (AMD HIP only, a no-op on NVIDIA; `optimize_for_gemm`, already
   in the installed comfy-kitchen 0.2.44), sparse attention without a bf16 cast on Turing, Kling 4.5 and PixVerse V7
   partner nodes, portable release CI, and chat test fixes. All adopted.
   `requirements.txt` moved (frontend 1.61.21, templates 0.11.136); after a dry run both were installed without `-U`
