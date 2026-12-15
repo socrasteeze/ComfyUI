@@ -200,6 +200,15 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-14 (third sync, laptop `master`): local `master` started at `fc3f40bd2`, identical to the fork's `master`.
+  Merged 11 upstream master commits through `d165b10a4` (v0.49.0) as `ee234dd63` with no conflicts: Krea 2 fixes
+  for KV-cache attention patches and training, resident quantized weights laid out for GEMM (`optimize_for_gemm`, already
+  in the installed comfy-kitchen 0.2.44), sparse attention without a bf16 cast on Turing, Kling 4.5 and PixVerse V7
+  partner nodes, portable release CI, and chat test fixes. All adopted.
+  `requirements.txt` moved (frontend 1.61.21, templates 0.11.136); installed without `-U` after a dry run here. The
+  laptop SwarmUI backend took the templates only and keeps its validated frontend. Gates: `py_compile` on the changed
+  Python files, import of the 5 changed runtime modules, and real Conv inference on `CUDAExecutionProvider` in both
+  laptop installs. No tests ran. Deletion baseline stayed at 1.
 - 2026-12-14 (second sync, laptop `master`): local `master` started at `b8e4a1e96`, identical to the fork's `master`.
   Merged 7 upstream master commits through `6ad065424` as `89c0ae66b` with no conflicts: an OpenAI GPT-6.3 partner node model,
   Seamless Tiling nodes (hooks in the attention wrapper, the VAE and nine model files, inactive unless the node is
