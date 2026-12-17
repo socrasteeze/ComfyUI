@@ -350,6 +350,13 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-16 (live checkout): local `main` started at `ddc91b0ec`, identical to `origin/main`. Merged 15 upstream
+  master commits through `de699d5f3` as `8a5aa88e8` with no conflicts: Kandinsky ImageSR 2.0, bundled DFlash decoding for
+  Qwen text encoders, BERT and ByT5 tokenizers used directly, an Empty Conditioning node, cuDNN attention first on compute
+  capability 9.0 and 10.x under Windows (not 12.0, so not this host), comfy-kitchen mesh ops on HIP, partner node updates
+  and workflow templates 0.11.139. All adopted. `requirements.txt` moved (templates only); reinstalled here without `-U`
+  after a dry run. Gates: `py_compile` on the 36 changed Python files, import of `nodes` and the changed modules, and the
+  GPU gate. Skip-worktree count stayed at 27. No tests ran. The server was not restarted.
 - 2026-12-14 (third sync, live checkout): local `main` started at `471e51b87`, identical to `origin/main`. Merged 11
   upstream master commits through `d165b10a4` (v0.49.0) as `cd97b60c4` with no conflicts: Krea 2 fixes
   for KV-cache attention patches and training, resident quantized weights laid out for GEMM (AMD HIP only, a no-op on NVIDIA; `optimize_for_gemm`, already
