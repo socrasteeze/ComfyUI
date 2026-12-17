@@ -200,6 +200,12 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-17 (laptop `master`): local `master` started at `cf221363e`, identical to the fork's `master`. Merged 4
+  upstream master commits through `d54bc8caa` as `f984ec7ef` with no conflicts: a YuE2 node that encodes ACE Music Flash
+  audio codes, lower VRAM use in solid remesh, Quiver Arrow 2.5 and Icon Set partner nodes, and frontend 1.62.3. All
+  adopted. `requirements.txt` moved (frontend only); installed without `-U` after a dry run. The laptop SwarmUI backend
+  keeps SwarmUI's validated frontend. Gates: `compileall` on `comfy`, `comfy_extras` and `comfy_api_nodes`, and import
+  of `nodes` and the changed node modules. No tests ran and no GPU inference was run. Deletion baseline stayed at 1.
 - 2026-12-16 (laptop `master`): local `master` started at `bc27192de`, identical to the fork's `master`. Merged 15
   upstream master commits through `de699d5f3` as `869fcc6e4` with no conflicts: Kandinsky ImageSR 2.0, bundled DFlash
   decoding for Qwen text encoders, BERT and ByT5 tokenizers used directly, an Empty Conditioning node, cuDNN attention
