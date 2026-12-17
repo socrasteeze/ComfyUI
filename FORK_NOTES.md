@@ -350,6 +350,10 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-17 (second sync, live checkout): local `main` started at `fc8b1d002`, identical to `origin/main`. Merged 1
+  upstream master commit, `a9d0f809a`, as `74f708c06` with no conflicts: Rodin Rigging and Smart Low-Poly partner nodes.
+  Adopted. `requirements.txt` did not move. Gates: `py_compile` on the 3 changed Python files, import of `nodes` and
+  `nodes_rodin`, and the GPU gate (OK). Skip-worktree count stayed at 27. No tests ran. The server was not restarted.
 - 2026-12-17 (live checkout): local `main` started at `eb0b83deb`, identical to `origin/main`. Merged 4 upstream
   master commits through `d54bc8caa` as `54bada795` with no conflicts: a YuE2 node that encodes ACE Music Flash audio
   codes, lower VRAM use in solid remesh, Quiver Arrow 2.5 and Icon Set partner nodes, and frontend 1.62.3. All adopted.
