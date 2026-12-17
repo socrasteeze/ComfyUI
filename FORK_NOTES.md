@@ -200,6 +200,10 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-17 (second sync, laptop `master`): local `master` started at `c2891d87a`, identical to the fork's `master`.
+  Merged 1 upstream master commit, `a9d0f809a`, as `1419edf33` with no conflicts: Rodin Rigging and Smart Low-Poly
+  partner nodes. Adopted. `requirements.txt` did not move. Gates: `compileall` on `comfy_api_nodes`, and import of
+  `nodes` and `nodes_rodin`. No tests ran. Deletion baseline stayed at 1.
 - 2026-12-17 (laptop `master`): local `master` started at `cf221363e`, identical to the fork's `master`. Merged 4
   upstream master commits through `d54bc8caa` as `f984ec7ef` with no conflicts: a YuE2 node that encodes ACE Music Flash
   audio codes, lower VRAM use in solid remesh, Quiver Arrow 2.5 and Icon Set partner nodes, and frontend 1.62.3. All
