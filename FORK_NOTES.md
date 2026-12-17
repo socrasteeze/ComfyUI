@@ -200,6 +200,13 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-16 (laptop `master`): local `master` started at `bc27192de`, identical to the fork's `master`. Merged 15
+  upstream master commits through `de699d5f3` as `869fcc6e4` with no conflicts: Kandinsky ImageSR 2.0, bundled DFlash
+  decoding for Qwen text encoders, BERT and ByT5 tokenizers used directly, an Empty Conditioning node, cuDNN attention
+  first on compute capability 9.0 and 10.x under Windows, partner node updates and workflow templates 0.11.139. All
+  adopted. `requirements.txt` moved (templates only); reinstalled without `-U` after a dry run here and in the laptop
+  SwarmUI backend. Gates: `compileall` on `comfy`, `comfy_extras` and `comfy_api_nodes`, and import of `nodes`. No tests
+  ran and no GPU inference was run. Deletion baseline stayed at 1.
 - 2026-12-14 (third sync, laptop `master`): local `master` started at `fc3f40bd2`, identical to the fork's `master`.
   Merged 11 upstream master commits through `d165b10a4` (v0.49.0) as `ee234dd63` with no conflicts: Krea 2 fixes
   for KV-cache attention patches and training, resident quantized weights laid out for GEMM (AMD HIP only, a no-op on NVIDIA; `optimize_for_gemm`, already
