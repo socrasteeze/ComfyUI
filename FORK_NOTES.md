@@ -350,6 +350,13 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-17 (live checkout): local `main` started at `eb0b83deb`, identical to `origin/main`. Merged 4 upstream
+  master commits through `d54bc8caa` as `54bada795` with no conflicts: a YuE2 node that encodes ACE Music Flash audio
+  codes, lower VRAM use in solid remesh, Quiver Arrow 2.5 and Icon Set partner nodes, and frontend 1.62.3. All adopted.
+  `requirements.txt` moved (frontend only); after a dry run it was installed without `-U` here and in OpenJutsu. The
+  SwarmUI backend keeps SwarmUI's validated frontend. Gates: `py_compile` on the 5 changed Python files, import of
+  `nodes` and the 4 changed node and model modules, and the GPU gate (OK). Skip-worktree count stayed at 27. No tests
+  ran. The server was running and was not restarted.
 - 2026-12-16 (live checkout): local `main` started at `ddc91b0ec`, identical to `origin/main`. Merged 15 upstream
   master commits through `de699d5f3` as `8a5aa88e8` with no conflicts: Kandinsky ImageSR 2.0, bundled DFlash decoding for
   Qwen text encoders, BERT and ByT5 tokenizers used directly, an Empty Conditioning node, cuDNN attention first on compute
