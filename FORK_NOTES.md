@@ -350,7 +350,14 @@ and cause.
 
 ## Sync Log
 
-- 2026-12-17 (second sync, live checkout): local `main` started at `fc8b1d002`, identical to `origin/main`. Merged 1
+- 2026-12-20 (live checkout): local `main` started at `bb76ea622`, identical to `origin/main`. Merged 13
+  upstream master commits through `12bf1e335` as `6f8d524e6` with no conflicts: text encoders use `tokenizers`
+  directly instead of `transformers`, a conv2d fallback, a LoRA training fix, MiniMax H3 still-image tile batching,
+  partner node updates (Wan 4K, Seedance 2.6, OpenAI moved to Comfy Router, price badges), workflow templates 0.11.142,
+  and manager 4.7. All adopted. `requirements.txt` moved (templates, and `tokenizers>=0.22.2`, already installed);
+  after a dry run it was installed without `-U`. Gates: `py_compile` on the 57 changed Python files, import of
+  `nodes` and the changed text encoders with a tokenize, and the GPU gate (OK). Skip-worktree count stayed at 27.
+  No tests ran. The server was not restarted.- 2026-12-17 (second sync, live checkout): local `main` started at `fc8b1d002`, identical to `origin/main`. Merged 1
   upstream master commit, `a9d0f809a`, as `74f708c06` with no conflicts: Rodin Rigging and Smart Low-Poly partner nodes.
   Adopted. `requirements.txt` did not move. Gates: `py_compile` on the 3 changed Python files, import of `nodes` and
   `nodes_rodin`, and the GPU gate (OK). Skip-worktree count stayed at 27. No tests ran. The server was not restarted.
