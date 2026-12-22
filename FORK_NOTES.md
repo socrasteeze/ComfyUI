@@ -200,6 +200,14 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-21 (laptop `master`): local branch started at `4f8782c55`, identical to the fork. Merged 8 upstream master commits
+  through `3e5ff5a1d` as `9fd41b08d` with no conflicts: Meta Muse Video 2 and Muse Image 2, MOSS Image,
+  Gemini Helium in the Gemini text node, Topaz Starlight 2.7 and Hyperion 3, Seedance 2.6 prices, Chat and Chat Input
+  marked experimental, `area` as the default method of Image Scale To Total Pixels, and a once-per-route log warning
+  when an API route is called without the `/api` prefix (SwarmUI and the dashboard still call unprefixed routes, so
+  expect those warnings; nothing is blocked). All adopted. `requirements.txt` did not move. Gates: `py_compile` on the 12 changed Python files and a
+  CPU-only import of `server` and the changed modules; the GPU check was not run because SwarmUI was generating on the GPU. No tests ran. The server was running and was not
+  restarted.
 - 2026-12-17 (second sync, laptop `master`): local `master` started at `c2891d87a`, identical to the fork's `master`.
   Merged 1 upstream master commit, `a9d0f809a`, as `1419edf33` with no conflicts: Rodin Rigging and Smart Low-Poly
   partner nodes. Adopted. `requirements.txt` did not move. Gates: `compileall` on `comfy_api_nodes`, and import of
