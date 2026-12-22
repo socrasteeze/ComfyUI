@@ -350,6 +350,14 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-21 (live checkout): local branch started at `27b918b9e`, identical to the fork. Merged 8 upstream master commits
+  through `3e5ff5a1d` as `5354d4368` with no conflicts: Meta Muse Video 2 and Muse Image 2, MOSS Image,
+  Gemini Helium in the Gemini text node, Topaz Starlight 2.7 and Hyperion 3, Seedance 2.6 prices, Chat and Chat Input
+  marked experimental, `area` as the default method of Image Scale To Total Pixels, and a once-per-route log warning
+  when an API route is called without the `/api` prefix (SwarmUI and the dashboard still call unprefixed routes, so
+  expect those warnings; nothing is blocked). All adopted. `requirements.txt` did not move. Gates: `py_compile` on the 12 changed Python files and a
+  CPU-only import of `server` and the changed modules; the GPU gate was not run because AI Toolkit was training on the GPU. No tests ran. The server was running and was not
+  restarted.
 - 2026-12-20 (live checkout): local `main` started at `bb76ea622`, identical to `origin/main`. Merged 13
   upstream master commits through `12bf1e335` as `6f8d524e6` with no conflicts: text encoders use `tokenizers`
   directly instead of `transformers`, a conv2d fallback, a LoRA training fix, MiniMax H3 still-image tile batching,
