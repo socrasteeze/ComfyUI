@@ -350,6 +350,14 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-22 (live checkout): local branch started at `b90af955e`, identical to the fork. Merged 5 upstream master commits
+  through `4543fb7c0` as `e66343519` with no conflicts: Muse-Glimmer 1.5 30B as a native text encoder and generator (new
+  `muse_glimmer.py`; shared decode code moved from `qwen35.py` to `llama.py`), an experimental ForecastCache node next
+  to EasyCache, Claude Opus 5.6 and Sonnet 5.6 in the Anthropic partner node, comfy-kitchen 0.2.45, templates 0.11.144
+  and embedded docs 0.5.21. All adopted. `requirements.txt` moved (those three pins); the dry run showed no torch, and
+  they were installed without `-U`. SwarmUI backends keep SwarmUI's validated frontend. Gates: `py_compile` on the 14
+  changed Python files, import of `nodes` and the changed modules, and the GPU gate (OK). No tests ran. The server was running and
+  was not restarted.
 - 2026-12-21 (live checkout): local branch started at `27b918b9e`, identical to the fork. Merged 8 upstream master commits
   through `3e5ff5a1d` as `5354d4368` with no conflicts: Meta Muse Video 2 and Muse Image 2, MOSS Image,
   Gemini Helium in the Gemini text node, Topaz Starlight 2.7 and Hyperion 3, Seedance 2.6 prices, Chat and Chat Input
