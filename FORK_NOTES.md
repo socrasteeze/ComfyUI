@@ -350,6 +350,12 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-23 (live checkout): local branch started at `7312b60df`, identical to the fork. Merged 8 upstream master commits
+  through `0044fea85` (v0.50.0) as `19f870325` with no conflicts: Seedance 2.6 Flash, Ideogram Layerize and 4.5 price
+  badges, Pruna P-Video-2 Pro Replace and Lipsync, Flux Video Upscale V2, three asset management feature flags (off by
+  default) and templates 0.11.145. All adopted. `requirements.txt` moved (templates only); the dry run showed no torch,
+  and it was installed without `-U`. Gates: `py_compile` on the 14 changed Python files and a CPU-only import of `nodes`
+  and the changed modules; the GPU gate was not run because SwarmUI was generating on the GPU. No tests ran. The server was not running.
 - 2026-12-22 (live checkout): local branch started at `b90af955e`, identical to the fork. Merged 5 upstream master commits
   through `4543fb7c0` as `e66343519` with no conflicts: Muse-Glimmer 1.5 30B as a native text encoder and generator (new
   `muse_glimmer.py`; shared decode code moved from `qwen35.py` to `llama.py`), an experimental ForecastCache node next
