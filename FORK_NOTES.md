@@ -350,6 +350,14 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-27 (live checkout): local branch started at `16e511454`, identical to the fork. Merged 11 upstream master commits
+  through `b893c8950` as `2d5e28be7` with no conflicts: Lanczos resizing in PyTorch instead of Pillow, RAVU upscaling,
+  SDForcer support, masks in Flip Image and a masks output on the mask crop node, Seedance 2.6 Flash at 480p, 4-hour
+  polling for Topaz, HitPaw and HappyWan, faster asset lists, and frontend 1.62.4. All adopted. `requirements.txt` moved
+  (frontend only); after a dry run it was installed without `-U`. SwarmUI backends keep SwarmUI's validated frontend and
+  were left to their own update. Gates: `py_compile` on the 32 changed Python files (desktop), import of `nodes` and the
+  changed modules, new Lanczos against Pillow (at most 0.7% apart on smooth images), and the GPU gate (OK). No tests ran.
+  The server was running and was not restarted.
 - 2026-12-23 (live checkout): local branch started at `7312b60df`, identical to the fork. Merged 8 upstream master commits
   through `0044fea85` (v0.50.0) as `19f870325` with no conflicts: Seedance 2.6 Flash, Ideogram Layerize and 4.5 price
   badges, Pruna P-Video-2 Pro Replace and Lipsync, Flux Video Upscale V2, three asset management feature flags (off by
