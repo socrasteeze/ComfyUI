@@ -350,6 +350,10 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-28 (live checkout): local branch started at `a41b20643`. Merged 3 upstream master commits through `cf82f2ac9`
+  as `303a97471` with no conflicts: Nano Banana nodes moved to Comfy Router, GLB output from Hy3D 3D Part plus Polygen
+  Mesh 3.0, and masks in Get Image Size. All adopted. `requirements.txt` did not move. SwarmUI backends were left to
+  their own update. Gates: `py_compile` on the 6 changed Python files and import of `nodes` and the changed modules. No tests ran and no server was restarted.
 - 2026-12-27 (live checkout): local branch started at `16e511454`, identical to the fork. Merged 11 upstream master commits
   through `b893c8950` as `2d5e28be7` with no conflicts: Lanczos resizing in PyTorch instead of Pillow, RAVU upscaling,
   SDForcer support, masks in Flip Image and a masks output on the mask crop node, Seedance 2.6 Flash at 480p, 4-hour
