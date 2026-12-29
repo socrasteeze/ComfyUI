@@ -350,6 +350,11 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-29 (live checkout): local branch started at `cda53ddb3`, identical to the fork. Merged 3 upstream master commits through
+  `b1236404b` as `41c02aa10` with no conflicts: masks in Apply Morphology, Bria price badges, and the manager pin at 4.8. All
+  adopted. The manager package is optional and was not updated, because this launcher does not enable it. SwarmUI
+  backends were left to their own update. Gates: import of `nodes` and the changed modules, and Apply Morphology on a
+  small image and mask on the CPU. No test suite ran and no server was running.
 - 2026-12-28 (live checkout): local branch started at `a41b20643`. Merged 3 upstream master commits through `cf82f2ac9`
   as `303a97471` with no conflicts: Nano Banana nodes moved to Comfy Router, GLB output from Hy3D 3D Part plus Polygen
   Mesh 3.0, and masks in Get Image Size. All adopted. `requirements.txt` did not move. SwarmUI backends were left to
