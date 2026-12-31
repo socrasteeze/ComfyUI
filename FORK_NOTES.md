@@ -350,6 +350,11 @@ and cause.
 
 ## Sync Log
 
+- 2026-12-31 (live checkout): local branch started at `88c76925a`, identical to the fork. Merged 4 upstream master commits through
+  `507b58302` as `3e70cbfe7` with no conflicts: masks in Invert Image, Quiver and Google nodes moved to Comfy Router,
+  Qwen-Image 3.5 partner nodes, and newer PyTorch install commands in the docs. All adopted. `requirements.txt` did not
+  move and the installed PyTorch was not changed. Gates: import of `nodes` and the changed API nodes, and Invert Image
+  on a small image and mask on the CPU. No test suite ran.
 - 2026-12-29 (live checkout): local branch started at `cda53ddb3`, identical to the fork. Merged 3 upstream master commits through
   `b1236404b` as `41c02aa10` with no conflicts: masks in Apply Morphology, Bria price badges, and the manager pin at 4.8. All
   adopted. The manager package is optional and was not updated, because this launcher does not enable it. SwarmUI
