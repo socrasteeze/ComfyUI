@@ -200,6 +200,10 @@ and cause.
 
 ## Sync Log
 
+- 2027-01-01 (laptop `master`): local branch started at `701148cf7`, identical to the fork. Merged 2 upstream master commits
+  through `619d70d54` as `d8d4c3050` with no conflicts: partner nodes only, Hy3D UV 4.0 and MAGI-2.5 text, image and
+  reference to video. Both adopted. `requirements.txt` did not move. Gates: import of `nodes` and both changed API node
+  modules on the CPU, the four new nodes register, and the GLB animation removal keeps a valid file. No test suite ran.
 - 2026-12-31 (laptop `master`): local branch started at `48d00c749`, identical to the fork. Merged 4 upstream master commits through
   `507b58302` as `74a04a3ba` with no conflicts: masks in Invert Image, Quiver and Google nodes moved to Comfy Router,
   Qwen-Image 3.5 partner nodes, and newer PyTorch install commands in the docs. All adopted. `requirements.txt` did not
