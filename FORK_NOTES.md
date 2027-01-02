@@ -200,6 +200,10 @@ and cause.
 
 ## Sync Log
 
+- 2027-01-01, second sync (laptop `master`): started at `d02447157`, not yet pushed. Merged 1 upstream master commit,
+  `756a14f75`, as `966529ce3` with no conflicts: the Windows release workflow now builds with CUDA 13.5 and Python 3.14,
+  without torchaudio. Workflow only, so nothing installed here changes. Custom nodes brought up to date: Manager.
+  Gates: a CPU start lists 3207 nodes, none lost, no failed imports. No test suite ran.
 - 2027-01-01 (laptop `master`): local branch started at `701148cf7`, identical to the fork. Merged 2 upstream master commits
   through `619d70d54` as `d8d4c3050` with no conflicts: partner nodes only, Hy3D UV 4.0 and MAGI-2.5 text, image and
   reference to video. Both adopted. `requirements.txt` did not move. Gates: import of `nodes` and both changed API node
